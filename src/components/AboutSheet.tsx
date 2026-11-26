@@ -82,14 +82,14 @@ export function AboutSheet() {
 
         <div className="lg:col-span-5">
           <h3 className="font-display text-lg font-semibold tracking-tight">Talks &amp; podcasts</h3>
-          <ul className="mt-4 grid grid-cols-2 gap-3">
+          <ul className="mt-4 grid gap-4">
             {TALKS.map(({ id, title, host }) => (
               <li key={id}>
                 <a
                   href={`https://www.youtube.com/watch?v=${id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block h-full rounded-control border border-line/70 p-2 transition-colors hover:border-cursor"
+                  className="group block h-full rounded-control border border-line/70 p-3 transition-colors hover:border-cursor"
                 >
                   <img
                     src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`}
@@ -97,8 +97,8 @@ export function AboutSheet() {
                     loading="lazy"
                     className="aspect-video w-full rounded-md bg-raised object-cover opacity-85 transition-opacity group-hover:opacity-100"
                   />
-                  <span className="mt-2 line-clamp-2 text-sm font-medium leading-snug">{title}</span>
-                  <span className="mt-0.5 block truncate text-xs text-dim">{host}</span>
+                  <span className="mt-3 line-clamp-2 font-medium leading-snug">{title}</span>
+                  <span className="mt-1 block truncate text-sm text-dim">{host}</span>
                 </a>
               </li>
             ))}
