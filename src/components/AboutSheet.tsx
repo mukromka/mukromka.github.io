@@ -73,8 +73,10 @@ export function AboutSheet() {
               </li>
             ))}
           </ul>
+        </div>
 
-          <h3 className="mt-8 font-display text-lg font-semibold tracking-tight">Talks &amp; podcasts</h3>
+        <div className="lg:col-span-5">
+          <h3 className="font-display text-lg font-semibold tracking-tight">Talks &amp; podcasts</h3>
           <ul className="mt-4 flex snap-x gap-3 overflow-x-auto pb-2">
             {TALKS.map(({ id, title, host }) => (
               <li key={id} className="w-60 shrink-0 snap-start">
@@ -98,18 +100,15 @@ export function AboutSheet() {
               </li>
             ))}
           </ul>
-        </div>
 
-        <div className="lg:col-span-5">
-          <h3 className="font-display text-lg font-semibold tracking-tight">Skills</h3>
-          <dl className="mt-4 divide-y divide-line/70 border-y border-line/70">
-            {skillCategories.map((cat) => (
-              <div key={cat.title} className="py-3.5">
-                <dt className="font-semibold">{cat.title}</dt>
-                <dd className="mt-1 text-dim">{cat.skills.map((sk) => sk.name).join(", ")}</dd>
-              </div>
+          <h3 className="mt-8 font-display text-lg font-semibold tracking-tight">Skills</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {skillCategories.flatMap((cat) => cat.skills).map(({ name }) => (
+              <li key={name} className="rounded-control bg-raised px-3 py-1.5 text-sm font-medium">
+                {name}
+              </li>
             ))}
-          </dl>
+          </ul>
 
           <h3 className="mt-8 font-display text-lg font-semibold tracking-tight">Tools</h3>
           <ul className="mt-4 flex flex-wrap gap-2">
