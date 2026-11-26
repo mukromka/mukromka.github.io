@@ -23,6 +23,11 @@ const RECOGNITION = [
   { icon: Award, title: "Top 5 Favorite", detail: "LINE Creativate, 2018" },
 ];
 
+const TALKS = [
+  { id: "fSNZN2eGCYo", title: "UI/UX dari Analisa ke Aksi", host: "GADAS x Maxy Academy" },
+  { id: "ae6HzuAkDBw", title: "G-TALK #8: Menjadi Webtoon Creator", host: "Gametech PENS" },
+];
+
 export function AboutSheet() {
   return (
     <section id="about" className="border-y border-line/60 bg-panel/40 py-20 sm:py-24">
@@ -65,6 +70,31 @@ export function AboutSheet() {
                   <span className="font-medium">{title}</span>
                   <span className="block text-sm text-dim">{detail}</span>
                 </span>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-8 font-display text-lg font-semibold tracking-tight">Talks &amp; podcasts</h3>
+          <ul className="mt-4 flex snap-x gap-3 overflow-x-auto pb-2">
+            {TALKS.map(({ id, title, host }) => (
+              <li key={id} className="w-60 shrink-0 snap-start">
+                <a
+                  href={`https://www.youtube.com/watch?v=${id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 rounded-control p-1.5 transition-colors hover:bg-raised"
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`}
+                    alt=""
+                    loading="lazy"
+                    className="h-12 w-12 shrink-0 rounded-full object-cover opacity-80 ring-1 ring-line transition-opacity group-hover:opacity-100"
+                  />
+                  <span className="min-w-0">
+                    <span className="line-clamp-2 text-sm font-medium leading-snug">{title}</span>
+                    <span className="block truncate text-xs text-dim">{host}</span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
