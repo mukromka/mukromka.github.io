@@ -78,62 +78,70 @@ export function AboutSheet() {
               </li>
             ))}
           </ul>
+
+          <a
+            href={CV_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex h-12 items-center gap-2 rounded-control border border-line px-5 font-semibold transition-colors hover:border-cursor hover:text-cursor"
+          >
+            <FileText className="h-4 w-4" />
+            Read the full CV (PDF)
+          </a>
         </div>
 
         <div className="lg:col-span-5">
           <h3 className="font-display text-lg font-semibold tracking-tight">Talks &amp; podcasts</h3>
-          <ul className="mt-4 grid gap-4">
+          <ul className="mt-4 grid gap-3">
             {TALKS.map(({ id, title, host }) => (
               <li key={id}>
                 <a
                   href={`https://www.youtube.com/watch?v=${id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block h-full rounded-control border border-line/70 p-3 transition-colors hover:border-cursor"
+                  className="group flex items-center gap-4 rounded-control border border-line/70 p-3 transition-colors hover:border-cursor"
                 >
                   <img
                     src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`}
                     alt=""
                     loading="lazy"
-                    className="aspect-video w-full rounded-md bg-raised object-cover opacity-85 transition-opacity group-hover:opacity-100"
+                    className="aspect-video w-32 shrink-0 rounded-md bg-raised object-cover opacity-85 transition-opacity group-hover:opacity-100 sm:w-40"
                   />
-                  <span className="mt-3 line-clamp-2 font-medium leading-snug">{title}</span>
-                  <span className="mt-1 block truncate text-sm text-dim">{host}</span>
+                  <span className="min-w-0">
+                    <span className="line-clamp-2 font-medium leading-snug">{title}</span>
+                    <span className="mt-1 block truncate text-sm text-dim">{host}</span>
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
-
-          <a
-            href={CV_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex h-12 items-center gap-2 rounded-control border border-line px-5 font-semibold transition-colors hover:border-cursor hover:text-cursor"
-          >
-            <FileText className="h-4 w-4" />
-            Read the full CV (PDF)
-          </a>
         </div>
       </div>
 
-      <div className="mt-14 space-y-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-x-auto">
-        {[SKILLS, TOOLS].map((row, i) => (
-          <div key={i} className="overflow-hidden motion-reduce:overflow-visible">
-            <ul
-              aria-label={i === 0 ? "Skills" : "Tools"}
-              className={`motion-loop flex w-max animate-marquee hover:[animation-play-state:paused] ${i === 1 ? "[animation-direction:reverse]" : ""}`}
-            >
-              {/* Copies past the first are only there for the seamless -50% loop; hidden from screen readers. */}
-              {[...fill(row), ...fill(row)].map((t, j) => (
-                <li
-                  key={j}
-                  aria-hidden={j >= row.length || undefined}
-                  className="mr-2 shrink-0 rounded-control bg-raised px-3 py-1.5 text-sm font-medium"
-                >
-                  {t}
-                </li>
-              ))}
-            </ul>
+      <div className="mt-14 space-y-3">
+        {([
+          ["Skills", SKILLS],
+          ["Tools", TOOLS],
+        ] as [string, string[]][]).map(([label, row], i) => (
+          <div key={label} className="flex items-center gap-4 pl-4 sm:pl-6 lg:pl-[max(2.5rem,calc((100%-80rem)/2+2.5rem))]">
+            <span className="w-12 shrink-0 text-xs font-semibold uppercase tracking-wider text-dim">{label}</span>
+            <div className="min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
+              <ul
+                aria-label={label}
+                className={`motion-loop flex w-max animate-marquee hover:[animation-play-state:paused] ${i === 1 ? "[animation-direction:reverse]" : ""}`}
+              >
+                {/* Copies past the first are only there for the seamless -50% loop; hidden from screen readers. */}
+                {[...fill(row), ...fill(row)].map((t, j) => (
+                  <li
+                    key={j}
+                    aria-hidden={j >= row.length || undefined}
+                    className="mr-2 shrink-0 rounded-control bg-raised px-3 py-1.5 text-sm font-medium"
+                  >
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         ))}
       </div>
