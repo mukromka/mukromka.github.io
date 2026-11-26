@@ -65,29 +65,6 @@ export function AboutSheet() {
               Ayam Simulator at Eternal Clover Studio. Outside work I help organize Global Game Jam Surabaya.
             </p>
           </div>
-
-          <h3 className="mt-8 font-display text-lg font-semibold tracking-tight">Awards &amp; certification</h3>
-          <ul className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-            {RECOGNITION.map(({ icon: Icon, title, detail }) => (
-              <li key={title} className="flex gap-3">
-                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-cursor" aria-hidden />
-                <span>
-                  <span className="font-medium">{title}</span>
-                  <span className="block text-sm text-dim">{detail}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href={CV_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex h-12 items-center gap-2 rounded-control border border-line px-5 font-semibold transition-colors hover:border-cursor hover:text-cursor"
-          >
-            <FileText className="h-4 w-4" />
-            Read the full CV (PDF)
-          </a>
         </div>
 
         <div className="lg:col-span-5">
@@ -115,17 +92,42 @@ export function AboutSheet() {
               </li>
             ))}
           </ul>
+
+          <h3 className="mt-8 font-display text-lg font-semibold tracking-tight">Awards &amp; certification</h3>
+          <ul className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+            {RECOGNITION.map(({ icon: Icon, title, detail }) => (
+              <li key={title} className="flex gap-3">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-cursor" aria-hidden />
+                <span>
+                  <span className="font-medium">{title}</span>
+                  <span className="block text-sm text-dim">{detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={CV_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex h-12 items-center gap-2 rounded-control border border-line px-5 font-semibold transition-colors hover:border-cursor hover:text-cursor"
+          >
+            <FileText className="h-4 w-4" />
+            Read the full CV (PDF)
+          </a>
         </div>
       </div>
 
-      <div className="mt-14 space-y-3">
+      <div className="mt-14 space-y-8">
         {([
           ["Skills", SKILLS],
           ["Tools", TOOLS],
         ] as [string, string[]][]).map(([label, row], i) => (
-          <div key={label} className="flex items-center gap-4 pl-4 sm:pl-6 lg:pl-[max(2.5rem,calc((100%-80rem)/2+2.5rem))]">
-            <span className="w-12 shrink-0 text-xs font-semibold uppercase tracking-wider text-dim">{label}</span>
-            <div className="min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
+          <div key={label}>
+            <h3 className="mx-auto max-w-7xl px-4 font-display text-lg font-semibold tracking-tight sm:px-6 lg:px-10">
+              {label}
+            </h3>
+            <div className="mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
               <ul
                 aria-label={label}
                 className={`motion-loop flex w-max animate-marquee hover:[animation-play-state:paused] ${i === 1 ? "[animation-direction:reverse]" : ""}`}
