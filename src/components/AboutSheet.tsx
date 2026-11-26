@@ -118,32 +118,30 @@ export function AboutSheet() {
         </div>
       </div>
 
-      <div className="mt-14 space-y-8">
+      <h3 className="mx-auto mt-14 max-w-7xl px-4 font-display text-lg font-semibold tracking-tight sm:px-6 lg:px-10">
+        Skills &amp; tools
+      </h3>
+      <div className="mt-4 space-y-3">
         {([
           ["Skills", SKILLS],
           ["Tools", TOOLS],
         ] as [string, string[]][]).map(([label, row], i) => (
-          <div key={label}>
-            <h3 className="mx-auto max-w-7xl px-4 font-display text-lg font-semibold tracking-tight sm:px-6 lg:px-10">
-              {label}
-            </h3>
-            <div className="mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
-              <ul
-                aria-label={label}
-                className={`motion-loop flex w-max animate-marquee hover:[animation-play-state:paused] ${i === 1 ? "[animation-direction:reverse]" : ""}`}
-              >
-                {/* Copies past the first are only there for the seamless -50% loop; hidden from screen readers. */}
-                {[...fill(row), ...fill(row)].map((t, j) => (
-                  <li
-                    key={j}
-                    aria-hidden={j >= row.length || undefined}
-                    className="mr-2 shrink-0 rounded-control bg-raised px-3 py-1.5 text-sm font-medium"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div key={label} className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto">
+            <ul
+              aria-label={label}
+              className={`motion-loop flex w-max animate-marquee hover:[animation-play-state:paused] ${i === 1 ? "[animation-direction:reverse]" : ""}`}
+            >
+              {/* Copies past the first are only there for the seamless -50% loop; hidden from screen readers. */}
+              {[...fill(row), ...fill(row)].map((t, j) => (
+                <li
+                  key={j}
+                  aria-hidden={j >= row.length || undefined}
+                  className="mr-2 shrink-0 rounded-control bg-raised px-3 py-1.5 text-sm font-medium"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
