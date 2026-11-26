@@ -31,6 +31,10 @@ const config: Config = {
           from: { transform: "translateY(0)" },
           to: { transform: "translateY(-50%)" },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
         blink: {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.35" },
@@ -39,6 +43,7 @@ const config: Config = {
       animation: {
         drift: "drift 60s linear infinite",
         "drift-slow": "drift 85s linear infinite",
+        marquee: "marquee 50s linear infinite",
         blink: "blink 1.6s ease-in-out infinite",
       },
     },

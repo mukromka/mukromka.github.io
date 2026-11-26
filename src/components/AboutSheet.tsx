@@ -28,6 +28,11 @@ const TALKS = [
   { id: "ae6HzuAkDBw", title: "G-TALK #8: Menjadi Webtoon Creator", host: "Gametech PENS" },
 ];
 
+const SKILLS = skillCategories.flatMap((cat) => cat.skills.map((sk) => sk.name));
+
+// One marquee "copy" must be wider than the widest screen, so short rows repeat until they have 24+ chips.
+const fill = (row: string[]) => Array.from({ length: Math.ceil(24 / row.length) }, () => row).flat();
+
 export function AboutSheet() {
   return (
     <section id="about" className="border-y border-line/60 bg-panel/40 py-20 sm:py-24">
@@ -77,44 +82,24 @@ export function AboutSheet() {
 
         <div className="lg:col-span-5">
           <h3 className="font-display text-lg font-semibold tracking-tight">Talks &amp; podcasts</h3>
-          <ul className="mt-4 flex snap-x gap-3 overflow-x-auto pb-2">
+          <ul className="mt-4 grid grid-cols-2 gap-3">
             {TALKS.map(({ id, title, host }) => (
-              <li key={id} className="w-60 shrink-0 snap-start">
+              <li key={id}>
                 <a
                   href={`https://www.youtube.com/watch?v=${id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3 rounded-control p-1.5 transition-colors hover:bg-raised"
+                  className="group block h-full rounded-control border border-line/70 p-2 transition-colors hover:border-cursor"
                 >
                   <img
                     src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`}
                     alt=""
                     loading="lazy"
-                    className="h-12 w-12 shrink-0 rounded-full object-cover opacity-80 ring-1 ring-line transition-opacity group-hover:opacity-100"
+                    className="aspect-video w-full rounded-md bg-raised object-cover opacity-85 transition-opacity group-hover:opacity-100"
                   />
-                  <span className="min-w-0">
-                    <span className="line-clamp-2 text-sm font-medium leading-snug">{title}</span>
-                    <span className="block truncate text-xs text-dim">{host}</span>
-                  </span>
+                  <span className="mt-2 line-clamp-2 text-sm font-medium leading-snug">{title}</span>
+                  <span className="mt-0.5 block truncate text-xs text-dim">{host}</span>
                 </a>
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="mt-8 font-display text-lg font-semibold tracking-tight">Skills</h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {skillCategories.flatMap((cat) => cat.skills).map(({ name }) => (
-              <li key={name} className="rounded-control bg-raised px-3 py-1.5 text-sm font-medium">
-                {name}
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="mt-8 font-display text-lg font-semibold tracking-tight">Tools</h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {TOOLS.map((t) => (
-              <li key={t} className="rounded-control bg-raised px-3 py-1.5 text-sm font-medium">
-                {t}
               </li>
             ))}
           </ul>
@@ -129,6 +114,28 @@ export function AboutSheet() {
             Read the full CV (PDF)
           </a>
         </div>
+      </div>
+
+      <div className="mt-14 space-y-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-x-auto">
+        {[SKILLS, TOOLS].map((row, i) => (
+          <div key={i} className="overflow-hidden motion-reduce:overflow-visible">
+            <ul
+              aria-label={i === 0 ? "Skills" : "Tools"}
+              className={`motion-loop flex w-max animate-marquee hover:[animation-play-state:paused] ${i === 1 ? "[animation-direction:reverse]" : ""}`}
+            >
+              {/* Copies past the first are only there for the seamless -50% loop; hidden from screen readers. */}
+              {[...fill(row), ...fill(row)].map((t, j) => (
+                <li
+                  key={j}
+                  aria-hidden={j >= row.length || undefined}
+                  className="mr-2 shrink-0 rounded-control bg-raised px-3 py-1.5 text-sm font-medium"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );
