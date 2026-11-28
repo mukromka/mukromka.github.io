@@ -2,6 +2,18 @@ import { GameItem } from "@/types";
 
 export const gamesData: GameItem[] = [
   {
+    id: "canon-evolution",
+    title: "Canon Evolution",
+    role: "Game Developer",
+    categories: ["all", "gamedev"],
+    image: "/canon-evolution.webp",
+    href: "https://mukromka.itch.io/canon-evolution",
+    description: "Physics cannon game: wreck buildings, earn coins, upgrade your cannon.",
+    platform: "itch.io",
+    isPlayableWeb: false,
+    tags: ["Physics destruction", "Upgrade loop", "Unity C#"],
+  },
+  {
     id: "mbg-idle",
     title: "MBG Idle",
     role: "Game Developer",
